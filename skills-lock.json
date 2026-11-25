@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "skills": {
+    "argent-metro-debugger": {
+      "source": "software-mansion/argent",
+      "sourceType": "github",
+      "skillPath": "packages/skills/skills/argent-metro-debugger/SKILL.md",
+      "computedHash": "50b73da5d9f204de09ad478aef2607ad72278b4a6956c8157568b6a202f943a7",
+      "commit": "7286d7df7ce3ee06cc9424b39529a9c934f63b42"
+    },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "installMode": "copy",
+      "commit": "57217cf86ba38148a57af9e90d14a4c049558330"
+    },
+    "reverse-engineering-tools": {
+      "source": "gmh5225/awesome-game-security",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/reverse-engineering/SKILL.md",
+      "computedHash": "398d15a38a080c139dff9c501384491cb10bd78e176198f8e392815414cf5be5",
+      "commit": "435cf36a9fddaec71e9d16a131009d91310c958f"
+    }
+  }
+}

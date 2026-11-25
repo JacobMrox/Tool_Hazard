@@ -1,0 +1,13 @@
+using Tool_Hazard.Biohazard.Script.Opcodes;
+
+namespace Tool_Hazard.Biohazard.Script
+{
+    public class OpcodeBuilder : BioScriptVisitor
+    {
+        private readonly List<OpcodeBase> _opcodes = new List<OpcodeBase>();
+
+        public OpcodeBase[] ToArray() => _opcodes.ToArray();
+
+        protected override void VisitOpcode(OpcodeBase opcode) => _opcodes.Add(opcode);
+    }
+}
