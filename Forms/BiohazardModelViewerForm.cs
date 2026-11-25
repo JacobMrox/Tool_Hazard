@@ -61,7 +61,6 @@ public sealed class BiohazardModelViewerForm : Form
         StartPosition = FormStartPosition.CenterScreen;
         MinimumSize = new Size(760, 500);
         Size = new Size(1050, 720);
-
         var menu = new MenuStrip();
         var file = new ToolStripMenuItem("File");
         var open = new ToolStripMenuItem("Open...", null, (_, _) => PromptOpen()) { ShortcutKeys = Keys.Control | Keys.O };
