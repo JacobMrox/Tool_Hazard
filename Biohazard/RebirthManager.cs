@@ -39,7 +39,7 @@ public class RebirthManager
         "https://classicrebirth.com/index.php/download/resident-evil-3-classic-rebirth/?wpdmdl=1327&refresh=691b622263d691763402274";
 
     private const string RE_SUR_RELEASE_API =
-        "https://api.github.com/repos/JacobMrox/Gun-Survivor-Classic-Rebirth/releases/latest";
+        "https://api.github.com/repos/mehrqarox/Gun-Survivor-Classic-Rebirth-Release/releases/latest";
 
     // Classic Rebirth DLL
     private const string CR_DLL = "ddraw.dll";
