@@ -82,8 +82,12 @@ namespace Tool_Hazard.Biohazard.RE0
             return entries;
         }
 
-        /// <summary>Extracts every entry to <paramref name="outputDirectory"/>. Returns the number of files written.</summary>
-        public static int ExtractAll(Stream stream, string outputDirectory)
+        /// <summary>
+        /// Extracts every entry to <paramref name="outputDirectory"/>. Returns the number of files written.
+        /// When <paramref name="decompressAlz"/> is set, entries that parse as ALZ/LZ streams are
+        /// stored decompressed (invalid streams are kept as-is).
+        /// </summary>
+        public static int ExtractAll(Stream stream, string outputDirectory, bool decompressAlz = false)
         {
             IReadOnlyList<Re0ArcEntry> entries = Read(stream);
             Directory.CreateDirectory(outputDirectory);
@@ -94,6 +98,9 @@ namespace Tool_Hazard.Biohazard.RE0
                 stream.Position = entry.Offset;
                 var data = new byte[entry.Size];
                 stream.ReadExactly(data);
+
+                if (decompressAlz && AlzCodec.TryDecompress(data, out byte[] decompressed))
+                    data = decompressed;
 
                 string fileName = MakeUnique(SanitizeFileName(entry.FileName), usedNames);
                 File.WriteAllBytes(Path.Combine(outputDirectory, fileName), data);

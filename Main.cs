@@ -149,6 +149,8 @@ namespace Tool_Hazard
             var re0Menu = new ToolStripMenuItem("RE0 (GC/Wii)");
             var re0ArcExtract = new ToolStripMenuItem("Extract ARC...");
             re0ArcExtract.Click += Re0ArcExtract_Click;
+            var re0ArcExtractAlz = new ToolStripMenuItem("Extract ARC (decompress ALZ entries)...");
+            re0ArcExtractAlz.Click += Re0ArcExtractAlz_Click;
             var re0ArcPack = new ToolStripMenuItem("Repack ARC...");
             re0ArcPack.Click += Re0ArcPack_Click;
             var re0AlzDecompress = new ToolStripMenuItem("Decompress ALZ / LZ...");
@@ -157,7 +159,7 @@ namespace Tool_Hazard
             re0AlzCompress.Click += Re0AlzCompress_Click;
             re0Menu.DropDownItems.AddRange(new ToolStripItem[]
             {
-                re0ArcExtract, re0ArcPack,
+                re0ArcExtract, re0ArcExtractAlz, re0ArcPack,
                 new ToolStripSeparator(),
                 re0AlzDecompress, re0AlzCompress
             });
@@ -2763,7 +2765,11 @@ namespace Tool_Hazard
 
         // --- Resident Evil 0 (GameCube / Wii) ---------------------------------
 
-        private void Re0ArcExtract_Click(object? sender, EventArgs e)
+        private void Re0ArcExtract_Click(object? sender, EventArgs e) => ExtractRe0Arc(decompressAlz: false);
+
+        private void Re0ArcExtractAlz_Click(object? sender, EventArgs e) => ExtractRe0Arc(decompressAlz: true);
+
+        private void ExtractRe0Arc(bool decompressAlz)
         {
             using var open = new OpenFileDialog
             {
@@ -2783,8 +2789,9 @@ namespace Tool_Hazard
             try
             {
                 using FileStream stream = File.OpenRead(open.FileName);
-                int count = Re0Arc.ExtractAll(stream, folder.SelectedPath);
-                UpdateStatus($"RE0 ARC: extracted {count} file(s) to {folder.SelectedPath}");
+                int count = Re0Arc.ExtractAll(stream, folder.SelectedPath, decompressAlz);
+                UpdateStatus(
+                    $"RE0 ARC: extracted {count} file(s){(decompressAlz ? " (ALZ entries decompressed)" : "")} to {folder.SelectedPath}");
             }
             catch (Exception ex)
             {
