@@ -64,5 +64,6 @@ This is to be compiled in Visual Studio 2026 (.NET 8 SDK). For a compiled ready-
 To publish a release (maintainers):
 
 1. Bump `<Version>` in `Tool Hazard.csproj` and update `RELEASE_NOTES.md`.
-2. Commit, then tag and push: `git tag v1.0.1 && git push origin v1.0.1`.
-3. The `Release` GitHub Actions workflow builds the zip and publishes it; the in-app updater picks it up automatically.
+2. Commit, then tag: `git tag v1.0.1`.
+3. Publish it either by pushing the tag (`git push origin v1.0.1`, the `Release` GitHub Actions workflow builds it) or locally with `.\scripts\Publish-Release.ps1 -Tag v1.0.1`.
+4. The in-app updater picks the new release up automatically.
