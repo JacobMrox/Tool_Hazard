@@ -109,8 +109,12 @@ FST reader; 2720 files in `bio0\` and `view\`.
   (220, 2, 12, 18, 173 and 17 entries). Extract + repack round-trips exactly.
 * `.bin`/`.tbl` model banks (e.g. `bio0\bg\bt.bin` + `bt.tbl`) are ARC archives
   themselves and contain nested `.arc` entries (`btc00.arc`, ...).
-* MHP files start with the magic `MTHP` (not a bare JPEG): a header with the total
-  size and several offset/size fields, followed by the image data.
+* MHP files start with the magic `MTHP` (not a bare JPEG): a 32-byte header
+  (total size, several offset/size fields), followed by a THP-style header
+  (`THP ` at 0x20) and a table of frame offsets. The frames themselves are
+  complete baseline JPEGs (Adobe Photoshop COM marker, DQT/SOF0/DHT/SOS), so
+  extracting them is feasible; the exact frame-table layout still needs mapping.
+  Small files (e.g. `trc16040.mhp`) are single-image variants.
 * No ALZ stream has been confirmed in the trial data yet; the `.alz` file on disc
   (`bio0\texture\sub.alz`) is actually an ARC archive (17 entries).
 
