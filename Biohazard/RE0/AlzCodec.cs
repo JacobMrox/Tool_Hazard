@@ -28,8 +28,15 @@ namespace Tool_Hazard.Biohazard.RE0
         private const int MaxChainCandidates = 200;
 
         /// <summary>Decompresses an ALZ/LZ stream.</summary>
-        public static byte[] Decompress(ReadOnlySpan<byte> source)
+        public static byte[] Decompress(ReadOnlySpan<byte> source) => Decompress(source, out _);
+
+        /// <summary>
+        /// Decompresses an ALZ/LZ stream and reports how many bits of the
+        /// payload were left unread (padding at the end of the stream).
+        /// </summary>
+        public static byte[] Decompress(ReadOnlySpan<byte> source, out int trailingBits)
         {
+            trailingBits = 0;
             if (source.Length < HeaderSize)
                 throw new InvalidDataException("ALZ data is too short.");
 
@@ -45,9 +52,10 @@ namespace Tool_Hazard.Biohazard.RE0
 
             if (type == 0)
             {
-                if (payload.Length < declaredSize)
-                    throw new InvalidDataException("Stored ALZ data is truncated.");
-                payload.Slice(0, (int)declaredSize).CopyTo(output);
+                // Stored streams are exactly header + payload, with no slack.
+                if (payload.Length != declaredSize)
+                    throw new InvalidDataException("Stored ALZ data has an unexpected length.");
+                payload.CopyTo(output);
                 return output;
             }
 
@@ -78,19 +86,38 @@ namespace Tool_Hazard.Biohazard.RE0
                 }
             }
 
+            // A real stream ends within the last few padding bits; anything
+            // left over means the data was not an ALZ stream at all.
+            trailingBits = reader.RemainingBits;
             return output;
         }
 
         /// <summary>
         /// Tries to decompress a stream. Returns false when the data is not a
-        /// valid ALZ stream. Note that this is a heuristic: random data that
-        /// happens to parse is accepted.
+        /// valid ALZ stream. This is a heuristic used to detect compressed
+        /// entries: an empty result is rejected, and a stream must be consumed
+        /// almost to the end.
         /// </summary>
         public static bool TryDecompress(ReadOnlySpan<byte> source, out byte[] result)
         {
+            if (source.Length <= HeaderSize ||
+                source[0] > 2 ||
+                BinaryPrimitives.ReadUInt32LittleEndian(source.Slice(1, 4)) == 0)
+            {
+                result = Array.Empty<byte>();
+                return false;
+            }
+
             try
             {
-                result = Decompress(source);
+                result = Decompress(source, out int trailingBits);
+                // Real streams end within a few padding bits (up to a 32-bit
+                // alignment); leftover data means this was not an ALZ stream.
+                if (trailingBits > 32)
+                {
+                    result = Array.Empty<byte>();
+                    return false;
+                }
                 return true;
             }
             catch (InvalidDataException)
@@ -256,6 +283,9 @@ namespace Tool_Hazard.Biohazard.RE0
                     value |= ReadBit() << i;
                 return value;
             }
+
+            /// <summary>Bits left in the stream, for end-of-stream validation.</summary>
+            public int RemainingBits => (_data.Length - _byteIndex) * 8 - _bitIndex;
         }
 
         private ref struct BitWriter

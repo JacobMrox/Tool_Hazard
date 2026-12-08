@@ -93,6 +93,27 @@ Mapping tables and a converter live in Nisto's `text-extract`:
 The tables differ between the trial edition and the retail Japanese/US releases,
 and some areas appear to swap code points, so a complete editor still needs work.
 
+Message data (`bio0\message\message.arc`) and location tables
+(`bio0\scene\loctbl.arc`) are stored as `.lz` entries with a header
+`02 <u32 decompressed size>` - the same shape as ALZ - but the bitstream does not
+decode with the documented ALZ grammar. This is an unresolved LZ variant.
+
+## Verified against the trial edition (2026)
+
+Data: Biohazard Zero Trial Edition (Japan), NKit/GCZ image. Extracted with a GCM
+FST reader; 2720 files in `bio0\` and `view\`.
+
+* Disc contents: `.tpl` textures (836), sound banks (`.sam .sdi .poo .pro .son`),
+  `.eff`/`.efs` effects, 5 `.arc` archives, 6 `.mhp`, 3 `.h4m` movies.
+* The ARC layout in this document was verified on all 6 archives
+  (220, 2, 12, 18, 173 and 17 entries). Extract + repack round-trips exactly.
+* `.bin`/`.tbl` model banks (e.g. `bio0\bg\bt.bin` + `bt.tbl`) are ARC archives
+  themselves and contain nested `.arc` entries (`btc00.arc`, ...).
+* MHP files start with the magic `MTHP` (not a bare JPEG): a header with the total
+  size and several offset/size fields, followed by the image data.
+* No ALZ stream has been confirmed in the trial data yet; the `.alz` file on disc
+  (`bio0\texture\sub.alz`) is actually an ARC archive (17 entries).
+
 ## Models and other data
 
 * Models live inside `.arc` files and are compressed (the RE4 GC/Wii stage-model
