@@ -899,7 +899,7 @@ namespace Tool_Hazard
                 "Gun Survivor Classic Rebirth is a fan patch for the PC version of " +
                 "Resident Evil Survivor / Biohazard Gun Survivor.\n\n" +
                 "Tool Hazard will download the latest release from the " +
-                "JacobMrox/Gun-Survivor-Classic-Rebirth GitHub repository and can " +
+                "mehrqarox/Gun-Survivor-Classic-Rebirth-Release GitHub repository and can " +
                 "also update an existing installation.\n\n" +
                 "Would you like to proceed?",
                 "Gun Survivor Classic Rebirth Installer",
@@ -2471,7 +2471,7 @@ namespace Tool_Hazard
         private void documentationToolStripMenuItem_Click(object sender, EventArgs e)
         {
             //Open GitHub documentation in default browser
-            string url = "https://github.com/JacobMrox/Tool_Hazard/wiki";
+            string url = "https://github.com/mehrqarox/Tool_Hazard/wiki";
             try
             {
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo

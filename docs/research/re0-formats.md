@@ -1,6 +1,6 @@
 # Resident Evil Zero (GameCube / Wii) - format research
 
-Research notes for [#1 - Add support for Resident Evil Zero GameCube and Wii platform](https://github.com/JacobMrox/Tool_Hazard/issues/1).
+Research notes for [#1 - Add support for Resident Evil Zero GameCube and Wii platform](https://github.com/mehrqarox/Tool_Hazard/issues/1).
 Goal: know what the game's data looks like and what already exists before writing code.
 
 ## Releases in scope

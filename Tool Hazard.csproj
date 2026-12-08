@@ -23,7 +23,7 @@
   <Product>Tool Hazard</Product>
   <Company>JacobMrox</Company>
   <Copyright>Copyright © 2026 JacobMrox</Copyright>
-  <RepositoryUrl>https://github.com/JacobMrox/Tool_Hazard</RepositoryUrl>
+  <RepositoryUrl>https://github.com/mehrqarox/Tool_Hazard</RepositoryUrl>
 
   <!-- Fix duplicate TargetFrameworkAttribute -->
   <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>

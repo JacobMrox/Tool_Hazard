@@ -54,7 +54,7 @@ Originally started as White Day Mod Tool, it evolved into a full-featured toolki
 
 # Releases and updates
 
-Ready-to-use builds are published on the [Releases page](https://github.com/JacobMrox/Tool_Hazard/releases).
+Ready-to-use builds are published on the [Releases page](https://github.com/mehrqarox/Tool_Hazard/releases).
 
 Tool Hazard checks GitHub for a newer release on startup and from **Settings > Check for Updates**.
 When an update is found it can download, install and restart itself in one click.

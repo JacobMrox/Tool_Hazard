@@ -13,7 +13,7 @@ namespace Tool_Hazard.Updater
     /// </summary>
     internal static class UpdateService
     {
-        public const string Owner = "JacobMrox";
+        public const string Owner = "mehrqarox";
         public const string Repository = "Tool_Hazard";
         public const string ExecutableName = "Tool Hazard.exe";
 

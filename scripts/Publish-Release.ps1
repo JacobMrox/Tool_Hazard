@@ -24,7 +24,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$owner = 'JacobMrox'
+$owner = 'mehrqarox'
 $repo = 'Tool_Hazard'
 $repoRoot = Split-Path $PSScriptRoot -Parent
 $projectPath = Join-Path $repoRoot 'Tool Hazard.csproj'
