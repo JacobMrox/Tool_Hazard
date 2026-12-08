@@ -19,6 +19,7 @@ using Tool_Hazard.Updater;
 using Tool_Hazard.White_Day;
 using Tool_Hazard.Biohazard;
 using Tool_Hazard.Biohazard.Model;
+using Tool_Hazard.Biohazard.RE0;
 
 namespace Tool_Hazard
 {
@@ -143,6 +144,26 @@ namespace Tool_Hazard
             bINPC2014ToolStripMenuItem.Enabled = true;
             bINPC2014ToolStripMenuItem.Text = "BIN / TPL / PACK Model Viewer";
             bINPC2014ToolStripMenuItem.Click += (_, _) => new BiohazardModelViewerForm().Show(this);
+
+            // Resident Evil 0 (GameCube / Wii) archive and compression tools.
+            var re0Menu = new ToolStripMenuItem("RE0 (GC/Wii)");
+            var re0ArcExtract = new ToolStripMenuItem("Extract ARC...");
+            re0ArcExtract.Click += Re0ArcExtract_Click;
+            var re0ArcPack = new ToolStripMenuItem("Repack ARC...");
+            re0ArcPack.Click += Re0ArcPack_Click;
+            var re0AlzDecompress = new ToolStripMenuItem("Decompress ALZ / LZ...");
+            re0AlzDecompress.Click += Re0AlzDecompress_Click;
+            var re0AlzCompress = new ToolStripMenuItem("Compress ALZ / LZ...");
+            re0AlzCompress.Click += Re0AlzCompress_Click;
+            re0Menu.DropDownItems.AddRange(new ToolStripItem[]
+            {
+                re0ArcExtract, re0ArcPack,
+                new ToolStripSeparator(),
+                re0AlzDecompress, re0AlzCompress
+            });
+            int remakeIndex = menuStrip1.Items.IndexOf(rEmake2002ToolStripMenuItem);
+            menuStrip1.Items.Insert(
+                remakeIndex < 0 ? menuStrip1.Items.Count : remakeIndex + 1, re0Menu);
 
             // Game Boost — PC performance & gaming optimizer (user + elevated PowerShell scripts).
             var gameBoostMenuItem = new ToolStripMenuItem("Game Boost");
@@ -2737,6 +2758,136 @@ namespace Tool_Hazard
             catch (Exception ex)
             {
                 MessageBox.Show($"Failed to open Sample Manager: {ex.Message}", "Form Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // --- Resident Evil 0 (GameCube / Wii) ---------------------------------
+
+        private void Re0ArcExtract_Click(object? sender, EventArgs e)
+        {
+            using var open = new OpenFileDialog
+            {
+                Title = "Open an RE0 ARC archive",
+                Filter = "RE0 archive (*.arc)|*.arc|All files (*.*)|*.*"
+            };
+            if (open.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            using var folder = new FolderBrowserDialog
+            {
+                Description = "Choose a folder to extract the archive into"
+            };
+            if (folder.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            try
+            {
+                using FileStream stream = File.OpenRead(open.FileName);
+                int count = Re0Arc.ExtractAll(stream, folder.SelectedPath);
+                UpdateStatus($"RE0 ARC: extracted {count} file(s) to {folder.SelectedPath}");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, $"Could not extract the archive:\n\n{ex.Message}",
+                    "RE0 ARC", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void Re0ArcPack_Click(object? sender, EventArgs e)
+        {
+            using var folder = new FolderBrowserDialog
+            {
+                Description = "Choose the folder with the files to pack"
+            };
+            if (folder.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            using var save = new SaveFileDialog
+            {
+                Title = "Save RE0 ARC archive",
+                Filter = "RE0 archive (*.arc)|*.arc",
+                FileName = new DirectoryInfo(folder.SelectedPath).Name + ".arc"
+            };
+            if (save.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            try
+            {
+                IReadOnlyList<Re0ArcFile> files = Re0Arc.ReadDirectory(folder.SelectedPath);
+                using FileStream stream = File.Create(save.FileName);
+                Re0Arc.Write(stream, files);
+                UpdateStatus($"RE0 ARC: packed {files.Count} file(s) into {Path.GetFileName(save.FileName)}");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, $"Could not pack the archive:\n\n{ex.Message}",
+                    "RE0 ARC", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void Re0AlzDecompress_Click(object? sender, EventArgs e)
+        {
+            using var open = new OpenFileDialog
+            {
+                Title = "Open an ALZ / LZ file",
+                Filter = "ALZ / LZ (*.alz;*.lz)|*.alz;*.lz|All files (*.*)|*.*"
+            };
+            if (open.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            using var save = new SaveFileDialog
+            {
+                Title = "Save the decompressed file",
+                Filter = "All files (*.*)|*.*",
+                FileName = Path.GetFileNameWithoutExtension(open.FileName)
+            };
+            if (save.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            try
+            {
+                byte[] data = AlzCodec.Decompress(File.ReadAllBytes(open.FileName));
+                File.WriteAllBytes(save.FileName, data);
+                UpdateStatus($"ALZ: decompressed {data.Length:N0} bytes to {Path.GetFileName(save.FileName)}");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, $"Could not decompress the file:\n\n{ex.Message}",
+                    "ALZ / LZ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void Re0AlzCompress_Click(object? sender, EventArgs e)
+        {
+            using var open = new OpenFileDialog
+            {
+                Title = "Open a file to compress",
+                Filter = "All files (*.*)|*.*"
+            };
+            if (open.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            using var save = new SaveFileDialog
+            {
+                Title = "Save the compressed file",
+                Filter = "ALZ (*.alz)|*.alz|All files (*.*)|*.*",
+                FileName = Path.GetFileName(open.FileName) + ".alz"
+            };
+            if (save.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            try
+            {
+                byte[] source = File.ReadAllBytes(open.FileName);
+                byte[] data = AlzCodec.Compress(source, 2);
+                File.WriteAllBytes(save.FileName, data);
+                double ratio = source.Length == 0 ? 100 : data.Length * 100.0 / source.Length;
+                UpdateStatus($"ALZ: compressed {source.Length:N0} -> {data.Length:N0} bytes ({ratio:N0}%)");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, $"Could not compress the file:\n\n{ex.Message}",
+                    "ALZ / LZ", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
     }

@@ -8,7 +8,7 @@
 
 ## Changes
 
-- (none yet)
+- Resident Evil Zero (GameCube/Wii) tools: ARC archive extraction/repacking and ALZ/LZ decompression/compression.
 
 ## Requirements
 

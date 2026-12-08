@@ -109,10 +109,10 @@ and some areas appear to swap code points, so a complete editor still needs work
 
 ## Implementation plan for Tool Hazard 1.1
 
-Phase 1 - ready now, formats fully documented (no game files strictly required to write the code):
-1. ALZ decompressor/compressor (types 0/1/2) with a round-trip test.
-2. ARC extractor/repacker with a round-trip test.
-3. Menu entries under a new "Resident Evil 0 (GameCube / Wii)" section.
+Phase 1 - implemented in 1.1 (`Biohazard/RE0/`):
+- [x] ALZ decompressor/compressor (types 0/1/2), round-trip tested.
+- [x] ARC extractor/repacker, round-trip tested.
+- [x] "RE0 (GC/Wii)" menu section.
 
 Phase 2 - needs sample files from a retail disc to verify:
 4. MHP background export (PNG/JPG).

@@ -23,6 +23,9 @@ Originally started as White Day Mod Tool, it evolved into a full-featured toolki
   * Font Editor.
 * Nintendo DS
   * Content Scanner + Lz77Wii Decompressor
+* Resident Evil Zero (GameCube / Wii)
+  * ARC archive extraction and repacking.
+  * ALZ / LZ decompression and compression.
 * Sony PS1
   * TIM Viewer complete with multipack and multiclut support.
   * TIM to PNG/BMP/PIX (BIO) and vice versa.
