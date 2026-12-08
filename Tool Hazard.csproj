@@ -13,11 +13,12 @@
 
   <!-- Release version. Keep this in sync with the vX.Y.Z git tag:
        the in-app updater compares its own version against GitHub releases. -->
-  <Version>1.0.0</Version>
+  <Version>1.1.0</Version>
   <!-- Deliberately pinned: .NET stores user settings in a folder keyed by the
        assembly version, so bumping it on every release would reset everyone's
        settings after an update. The updater reads the informational version. -->
   <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  <FileVersion>$(Version)</FileVersion>
   <AssemblyTitle>Tool Hazard</AssemblyTitle>
   <Product>Tool Hazard</Product>
   <Company>JacobMrox</Company>
