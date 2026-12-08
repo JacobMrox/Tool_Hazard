@@ -4,6 +4,7 @@ using System.Globalization;
 using MainForm = Tool_Hazard.Main;
 using Tool_Hazard.Localization;
 using Tool_Hazard.UI;
+using Tool_Hazard.Updater;
 
 namespace Tool_Hazard
 {
@@ -113,13 +114,17 @@ namespace Tool_Hazard
             var main = new MainForm();
             FluentTheme.Apply(main);
 
-            main.Shown += (_, __) =>
+            main.Shown += async (_, __) =>
             {
                 if (Properties.Settings.Default.PlayStartupSound)
                 {
                     // This calls the *form type* method (static), not Program.Main()
                     MainForm.PlayEmbeddedWav("Tool_Hazard.Resources.POWER-ON.WAV");
                 }
+
+                // Silent background check; only shows a window when a newer release exists.
+                if (Properties.Settings.Default.CheckForUpdatesOnStartup)
+                    await UpdateDialog.CheckAtStartupAsync(main);
             };
 
             Application.Run(main);

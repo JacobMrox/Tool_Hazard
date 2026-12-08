@@ -15,6 +15,7 @@ using Tool_Hazard.Forms;
 using Tool_Hazard.Localization;
 using Tool_Hazard.Nintendo;
 using Tool_Hazard.Sony_PS1;
+using Tool_Hazard.Updater;
 using Tool_Hazard.White_Day;
 using Tool_Hazard.Biohazard;
 using Tool_Hazard.Biohazard.Model;
@@ -196,6 +197,22 @@ namespace Tool_Hazard
                 Properties.Settings.Default.PlayStartupSound = playStartupSoundToolStripMenuItem.Checked;
                 Properties.Settings.Default.Save();
             };
+
+            // Settings -> Check for Updates on Startup
+            var checkUpdatesOnStartupMenuItem = new ToolStripMenuItem("Check for Updates on Startup")
+            {
+                CheckOnClick = true,
+                Checked = Properties.Settings.Default.CheckForUpdatesOnStartup
+            };
+            checkUpdatesOnStartupMenuItem.CheckedChanged += (_, __) =>
+            {
+                Properties.Settings.Default.CheckForUpdatesOnStartup = checkUpdatesOnStartupMenuItem.Checked;
+                Properties.Settings.Default.Save();
+            };
+            int startupSoundIndex = helpToolStripMenuItem.DropDownItems.IndexOf(playStartupSoundToolStripMenuItem);
+            helpToolStripMenuItem.DropDownItems.Insert(
+                startupSoundIndex < 0 ? helpToolStripMenuItem.DropDownItems.Count : startupSoundIndex,
+                checkUpdatesOnStartupMenuItem);
 
             // Settings -> Language: switch the UI language live, no restart required.
             BuildLanguageMenu();
@@ -1339,61 +1356,7 @@ namespace Tool_Hazard
 
         private async void CheckForUpdates_Click(object sender, EventArgs e)
         {
-            const string releasesUrl = "https://github.com/JacobMrox/Tool_Hazard/releases";
-            const string apiUrl = "https://api.github.com/repos/JacobMrox/Tool_Hazard/releases/latest";
-
-            try
-            {
-                using var http = new HttpClient();
-                http.DefaultRequestHeaders.UserAgent.ParseAdd("Tool-Hazard-UpdateCheck");
-                http.Timeout = TimeSpan.FromSeconds(20);
-
-                var json = await http.GetStringAsync(apiUrl);
-                using var doc = JsonDocument.Parse(json);
-                var root = doc.RootElement;
-
-                string tag = root.GetProperty("tag_name").GetString() ?? "";
-                string url = root.TryGetProperty("html_url", out var htmlUrl) ? htmlUrl.GetString() : null;
-                url ??= releasesUrl;
-
-                var current = Assembly.GetEntryAssembly()?.GetName().Version;
-                string currentText = current is null
-                    ? "unknown"
-                    : $"{current.Major}.{current.Minor}.{current.Build}";
-
-                if (Version.TryParse(tag.TrimStart('v', 'V'), out var latest) &&
-                    current is not null &&
-                    latest > new Version(current.Major, current.Minor, current.Build))
-                {
-                    var result = MessageBox.Show(this,
-                        $"A newer Tool Hazard release is available:\n\n" +
-                        $"Installed: {currentText}\n" +
-                        $"Latest:    {latest}\n\n" +
-                        "Open the releases page?",
-                        "Update available",
-                        MessageBoxButtons.YesNo,
-                        MessageBoxIcon.Information);
-
-                    if (result == DialogResult.Yes)
-                        Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
-                }
-                else
-                {
-                    MessageBox.Show(this,
-                        $"You are running the latest release ({currentText}).\n\nLatest on GitHub: {tag}",
-                        "Up to date",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(this,
-                    $"Update check failed:\n\n{ex.Message}",
-                    "Check for Updates",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-            }
+            await UpdateDialog.CheckManuallyAsync(this);
         }
 
 
@@ -2473,7 +2436,7 @@ namespace Tool_Hazard
 
         private void versionToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            string aboutMessage = "Tool Hazard\n\n" +
+            string aboutMessage = $"Tool Hazard {UpdateService.CurrentVersionText}\n\n" +
                 "A modern, all-in-one modding and research utility designed for classic survival horror titles " +
                 "such as Biohazard / Resident Evil 1–3, White Day (2001), and legacy console formats.\n\n" +
                 "Originally evolved from the White Day Mod Tool.\n\n" +

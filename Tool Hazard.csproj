@@ -11,6 +11,19 @@
   <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   <StartupObject>Tool_Hazard.Program</StartupObject>
 
+  <!-- Release version. Keep this in sync with the vX.Y.Z git tag:
+       the in-app updater compares its own version against GitHub releases. -->
+  <Version>1.0.0</Version>
+  <!-- Deliberately pinned: .NET stores user settings in a folder keyed by the
+       assembly version, so bumping it on every release would reset everyone's
+       settings after an update. The updater reads the informational version. -->
+  <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  <AssemblyTitle>Tool Hazard</AssemblyTitle>
+  <Product>Tool Hazard</Product>
+  <Company>JacobMrox</Company>
+  <Copyright>Copyright © 2026 JacobMrox</Copyright>
+  <RepositoryUrl>https://github.com/JacobMrox/Tool_Hazard</RepositoryUrl>
+
   <!-- Fix duplicate TargetFrameworkAttribute -->
   <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
 </PropertyGroup>
@@ -91,8 +104,7 @@
     <EmbeddedResource Include="Localization\*.json" />
     <EmbeddedResource Include="Biohazard\PIX\Res.res" />
 
-    <EmbeddedResource Include="C:\Users\user\.nuget\packages\sevenzipextractor\1.0.19\build\x64\7z.dll" />
-    <Content Include="C:\Users\user\.nuget\packages\sevenzipextractor\1.0.19\build\x86\7z.dll" />
+    <EmbeddedResource Include="7z.dll" />
     <EmbeddedResource Include="Resources\POWER-ON.WAV" />
     <EmbeddedResource Include="xcompress64.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -136,26 +148,10 @@
 
 
   <ItemGroup>
-    <None Remove="C:\Users\user\.nuget\packages\sevenzipextractor\1.0.19\build\x64\7z.dll" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Remove="C:\Users\user\.nuget\packages\sevenzipextractor\1.0.19\build\x86\7z.dll" />
-  </ItemGroup>
-
-  <ItemGroup>
     <None Update="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Remove="C:\Users\user\.nuget\packages\sevenzipextractor\1.0.19\build\x64\7z.dll" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Remove="C:\Users\user\.nuget\packages\sevenzipextractor\1.0.19\build\x86\7z.dll" />
   </ItemGroup>
 
   <ItemGroup>

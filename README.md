@@ -48,8 +48,21 @@ Originally started as White Day Mod Tool, it evolved into a full-featured toolki
 * Add support for Biohazard REmake/RE0 File Formats.
 * Live HUD feature for RE1-2-3
 * Possible Biorand implementation in-tool.
-* Auto-Updater
+
+# Releases and updates
+
+Ready-to-use builds are published on the [Releases page](https://github.com/JacobMrox/Tool_Hazard/releases).
+
+Tool Hazard checks GitHub for a newer release on startup and from **Settings > Check for Updates**.
+When an update is found it can download, install and restart itself in one click.
+The startup check can be turned off with **Settings > Check for Updates on Startup**.
 
 # Compile/Build Instructions
 
-This is to be compiled in Visual Studio 2026. For compiled ready-to-use release, please wait until an official stable release is published.
+This is to be compiled in Visual Studio 2026 (.NET 8 SDK). For a compiled ready-to-use release, download the latest build from the Releases page.
+
+To publish a release (maintainers):
+
+1. Bump `<Version>` in `Tool Hazard.csproj` and update `RELEASE_NOTES.md`.
+2. Commit, then tag and push: `git tag v1.0.1 && git push origin v1.0.1`.
+3. The `Release` GitHub Actions workflow builds the zip and publishes it; the in-app updater picks it up automatically.
