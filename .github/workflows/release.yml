@@ -1,0 +1,54 @@
+name: Release
+
+# Publishing a release is just pushing a tag, e.g.
+#   git tag v1.0.1 && git push origin v1.0.1
+# The version in Tool Hazard.csproj must match the tag; the built zip is
+# uploaded to a GitHub Release, where the in-app updater finds it.
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Check tag matches project version
+        shell: pwsh
+        run: |
+          [xml]$project = Get-Content 'Tool Hazard.csproj'
+          $version = ($project.Project.PropertyGroup | Where-Object { $_.Version }).Version
+          $tag = '${{ github.ref_name }}'.TrimStart('v')
+          if ($version -ne $tag) {
+            Write-Error "Tag '$tag' does not match <Version>$version</Version> in Tool Hazard.csproj"
+            exit 1
+          }
+          Write-Host "Releasing Tool Hazard $version"
+
+      - name: Publish
+        run: dotnet publish "Tool Hazard.csproj" -c Release -r win-x64 --self-contained false -o publish
+
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path publish/* -DestinationPath "ToolHazard-${{ github.ref_name }}-win-x64.zip"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Tool Hazard ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          files: ToolHazard-${{ github.ref_name }}-win-x64.zip
+          fail_on_unmatched_files: true

@@ -1,0 +1,163 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+<PropertyGroup>
+  <OutputType>WinExe</OutputType>
+  <TargetFramework>net8.0-windows</TargetFramework>
+  <RootNamespace>Tool_Hazard</RootNamespace>
+  <Nullable>enable</Nullable>
+  <UseWindowsForms>true</UseWindowsForms>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <ApplicationIcon>icon.ico</ApplicationIcon>
+  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  <StartupObject>Tool_Hazard.Program</StartupObject>
+
+  <!-- Release version. Keep this in sync with the vX.Y.Z git tag:
+       the in-app updater compares its own version against GitHub releases. -->
+  <Version>1.0.1</Version>
+  <!-- Deliberately pinned: .NET stores user settings in a folder keyed by the
+       assembly version, so bumping it on every release would reset everyone's
+       settings after an update. The updater reads the informational version. -->
+  <AssemblyVersion>1.0.0.0</AssemblyVersion>
+  <FileVersion>$(Version)</FileVersion>
+  <AssemblyTitle>Tool Hazard</AssemblyTitle>
+  <Product>Tool Hazard</Product>
+  <Company>JacobMrox</Company>
+  <Copyright>Copyright © 2026 JacobMrox</Copyright>
+  <RepositoryUrl>https://github.com/mehrqarox/Tool_Hazard</RepositoryUrl>
+
+  <!-- Fix duplicate TargetFrameworkAttribute -->
+  <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+</PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Biohazard\PIX\Res.res" />
+    <None Remove="RE4_UHD_UDAS_Tool.exe" />
+    <None Remove="Resources\Biohazard\encoding.xml" />
+    <None Remove="Resources\Biohazard\encoding_file.xml" />
+    <None Remove="Resources\Biohazard\font.png" />
+    <None Remove="Resources\Biohazard\font_file.png" />
+    <None Remove="Resources\Biohazard\Opcodes\re15_opcodes.json" />
+    <None Remove="Resources\Biohazard\Opcodes\re1_opcodes.json" />
+    <None Remove="Resources\Biohazard\Opcodes\re2_opcodes.json" />
+    <None Remove="Resources\Biohazard\Opcodes\re3_opcodes.json" />
+    <None Remove="Resources\POWER-ON.WAV" />
+    <None Remove="xcompress64.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Resources\Biohazard\encoding.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\encoding_file.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\encoding_japanese.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\font.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\font_file.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\font_japanese_0.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\font_japanese_1.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\font_japanese_2.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\font_japanese_3.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\font_japanese_4.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\font_japanese_5.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\font_japanese_6.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\font_japanese_7.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\Opcodes\re15_opcodes.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\Opcodes\re1_opcodes.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\Opcodes\re2_opcodes.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\Biohazard\Opcodes\re3_opcodes.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="icon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Localization dictionaries are discovered at runtime from embedded resource names.
+         The wildcard means adding a new language is just adding a JSON file here. -->
+    <EmbeddedResource Include="Localization\*.json" />
+    <EmbeddedResource Include="Biohazard\PIX\Res.res" />
+
+    <EmbeddedResource Include="7z.dll" />
+    <EmbeddedResource Include="Resources\POWER-ON.WAV" />
+    <EmbeddedResource Include="xcompress64.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="pc-hardening\*.ps1">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+
+
+
+
+
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="7z.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
